@@ -12,6 +12,7 @@
     projetoV1: false, // versão 1 escrita (3 a 5 funcionalidades)
     nomePessoa: '', // nomes digitados em Ajustes: ficam só no aparelho, nunca no código
     nomePet: '',
+    tema: 'claro', // 'claro' | 'escuro' | 'auto' (segue o celular)
   };
 
   const FASES = [

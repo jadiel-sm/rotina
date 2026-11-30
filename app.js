@@ -3,7 +3,7 @@
   'use strict';
   const R = window.Rotina;
   const CHAVE = 'rotina:v1';
-  const VERSAO = 'v4';
+  const VERSAO = 'v5';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (n, casas = 1) => n.toFixed(casas).replace('.', ',');
 
@@ -366,6 +366,10 @@
     let h = '<h1 class="tit">Ajustes</h1>';
     if (promptInstalar) h += '<button class="faixa" data-acao="instalar">Instalar o app na tela inicial</button>';
 
+    const temas = [['claro', 'Claro'], ['escuro', 'Escuro suave'], ['auto', 'Igual ao celular']];
+    h += '<section class="cartao"><h2>Cores</h2><div class="botoes">' +
+      temas.map(([v, t]) => '<button class="btn' + (aj.tema === v ? '' : ' sec') + '" data-acao="tema" data-v="' + v + '">' + t + '</button>').join('') + '</div></section>';
+
     h += '<section class="cartao"><h2>Vibecoding</h2>' +
       '<label>Projeto ativo (um por vez)<input type="text" data-campo="projeto" value="' + esc(aj.projeto) + '" placeholder="Nome do projeto"></label>' +
       '<label class="check"><input type="checkbox" data-campo="projetoV1"' + (aj.projetoV1 ? ' checked' : '') + '> Versão 1 escrita (3 a 5 funcionalidades)</label>' +
@@ -420,7 +424,16 @@
   }
   const ciclo = (atual, ops) => ops[(ops.indexOf(atual) + 1) % ops.length];
 
+  function aplicarTema() {
+    const t = db.ajustes.tema || 'claro';
+    document.documentElement.dataset.tema = t;
+    const escuro = t === 'escuro' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.content = escuro ? '#2a2420' : '#f6efe5';
+  }
+
   const acoes = {
+    tema(b) { db.ajustes.tema = b.dataset.v; aplicarTema(); salvar(); render(); },
     aba(b) { aba = b.dataset.aba; if (aba === 'hoje') dataSel = hoje; if (aba === 'semana') dataSemana = hoje; render(); window.scrollTo(0, 0); },
     'dia-ant'() { dataSel = R.somaDias(dataSel, -1); render(); },
     'dia-prox'() { dataSel = R.somaDias(dataSel, 1); render(); },
@@ -538,6 +551,8 @@
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
+  aplicarTema();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicarTema);
   salvar();
   render();
 })();

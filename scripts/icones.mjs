@@ -3,7 +3,7 @@
 import { deflateSync } from 'node:zlib';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-const FUNDO = [31, 107, 88], BRANCO = [255, 255, 255];
+const FUNDO = [98, 127, 95], BRANCO = [255, 250, 242]; // verde-sálvia e creme
 
 function distSeg(px, py, ax, ay, bx, by) {
   const dx = bx - ax, dy = by - ay;
