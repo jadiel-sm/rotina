@@ -3,7 +3,7 @@
   'use strict';
   const R = window.Rotina;
   const CHAVE = 'rotina:v1';
-  const VERSAO = 'v5';
+  const VERSAO = 'v6';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const num = (n, casas = 1) => n.toFixed(casas).replace('.', ',');
 

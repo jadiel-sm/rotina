@@ -160,7 +160,6 @@
     add(util ? 'dia' : 'fds', { id: 'duolingo', habito: 'duolingo', min: presencial ? 465 : 600, hora: presencial ? 'Ida' : '', titulo: 'Duolingo', detalhe: (presencial ? 'No trajeto · ' : '') + '1 a 2 lições', minimo: '1 lição', opcional: F < 3 });
     add(util ? 'dia' : 'fds', { id: 'almoco', hora: '12h', min: 720, titulo: 'Almoço', detalhe: plano });
     if (presencial) add('dia', { id: 'ingles-almoco', min: 725, titulo: 'Prática de inglês no almoço', detalhe: 'Já existe', opcional: true, curto: 'Inglês no almoço' });
-    if (util) add('dia', { id: 'caminhada', min: 750, titulo: '15 min de caminhada', detalhe: 'Depois do almoço' });
     add(util ? 'dia' : 'fds', { id: 'xadrez', habito: 'xadrez', min: 760, titulo: 'Xadrez', detalhe: 'Puzzles ou 1 lance nas partidas diárias · nada depois das 23h', opcional: true });
     add(util ? 'dia' : 'fds', { id: 'lanche', hora: '15h30', min: 930, titulo: 'Lanche', detalhe: presencial ? 'Do estoque do escritório (opções da nutri)' : 'Opções da nutri' });
 
